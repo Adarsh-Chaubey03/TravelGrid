@@ -10,8 +10,7 @@ import {
   User,
   LogIn,
   ChevronDown,
-  Mail,
-  AlertTriangle,
+  Music2,
 } from "lucide-react";
 import ProfileDropdown from "../user/ProfileDropdown";
 import ThemeToggle from "./ThemeToggle";
@@ -27,59 +26,55 @@ const Navbar = () => {
   const location = useLocation();
 
   const navLinks = [
-    { name: t("navigation.home"), path: "/" },
-    { name: t("navigation.trendingSpots"), path: "/trending-spots" },
-    { name: "About", path: "/about" },
+    { name: "Home", path: "/" },
     {
-      name: t("navigation.booking"),
+      name: "Explore",
       subitems: [
-        { label: t("navigation.ticket"), path: "/ticket" },
-        { label: t("navigation.hotels"), path: "/hotels" },
-        { label: t("navigation.packages"), path: "/packages" },
-        { label: "Rentals", path: "/rentals" },
-        { label: t("Visa"), path: "/visa-checker" },
-        { label: t("navigation.bookingHistory"), path: "/booking-history" },
+        { label: "Destinations", path: "/destinations" },
+        { label: "Hotels", path: "/hotels" },
+        { label: "Transport", path: "/ticket" },
+        { label: "Travel Packages", path: "/packages" },
       ],
     },
     {
-      name: t("navigation.support"),
+      name: "Plan a Trip",
       subitems: [
-        { label: t("navigation.travelPlans"), path: "/travel-plan-generator" },
-        { label: t("navigation.customItinerary"), path: "/custom-itinerary" },
-        { label: t("navigation.guide"), path: "/guides" },
-        { label: t("navigation.contact"), path: "/contact" },
-       
-      ],
-    },
-    {
-      name: t("navigation.tools"),
-      subitems: [
-        { label: t("navigation.packingChecklist"), path: "/packing-checklist" },
-        { label: t("navigation.tripCalculator"), path: "/trip-calculator" },
-        {
-          label: t("navigation.travelRecommendations"),
-          path: "/recommendation",
-        },
-        { label: "Enhanced Currency Converter", path: "/enhanced-currency" },
-        { label: "Map", path: "/itinerary-map" },
         { label: "AI Travel Planner", path: "/ai-travel-planner" },
-        { label: "Music", path: "/music" },
-        { label: t("navigation.feedback"), path: "/feedback" },
+        { label: "Custom Itinerary", path: "/custom-itinerary" },
+        { label: "Trip Budget", path: "/trip-calculator" },
+        { label: "Travel Checklist", path: "/packing-checklist" },
+        { label: "Interactive Map", path: "/itinerary-map" },
       ],
     },
-    { name: t("navigation.wishlist"), path: "/wishlist" },
+    {
+      name: "My Trips",
+      subitems: [
+        { label: "Planned Trips", path: "/dashboard/trips" },
+        { label: "Bookings", path: "/booking-history" },
+        { label: "Saved Destinations", path: "/dashboard/saved" },
+        { label: "Collaborations", path: "/shared-trip-tool" },
+      ],
+    },
+    {
+      name: "Resources",
+      subitems: [
+        { label: "Travel Guides", path: "/guides" },
+        { label: "Visa Information", path: "/visa-checker" },
+        { label: "Travel Tips", path: "/recommendation" },
+        { label: "Help & Support", path: "/faq" },
+      ],
+    },
   ];
 
   // Function to get the active subitem label for dropdown display
   const getActiveSubitem = (link) => {
-  if (!link.subitems) return null;
-  
-  for (const sub of link.subitems) {
-    if (location.pathname === sub.path || location.pathname.startsWith(sub.path + '/')) {
-      return sub.label;
+    if (!link.subitems) return null;
+    for (const sub of link.subitems) {
+      if (location.pathname === sub.path || location.pathname.startsWith(sub.path + '/')) {
+        return sub.label;
+      }
     }
-  }
-  return null;
+    return null;
   };
 
   const getActiveParentTab = () => {
@@ -101,7 +96,6 @@ const Navbar = () => {
   const { wishlist } = useWishlist();
   const { isDarkMode } = useTheme();
 
-  // Rely exclusively on AuthContext for auth state. Avoid reading localStorage here.
   const isLoggedIn = Boolean(isAuthenticated);
 
   const toggleGroup = (item) => {
@@ -111,6 +105,7 @@ const Navbar = () => {
   useEffect(() => {
     setIsSidebarOpen(false);
   }, [location.pathname]);
+
   const handleLogout = async () => {
     try {
       await logout();
@@ -130,8 +125,10 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const isMusicActive = location.pathname === "/music";
+
   const linkBaseClasses =
-    "py-1.5 px-2 text-sm font-medium rounded-sm  hover:text-pink-500 hover:shadow-sm transition-all duration-300";
+    "py-1.5 px-2 text-sm font-medium rounded-sm hover:text-pink-500 hover:shadow-sm transition-all duration-300";
 
   return (
     <div>
@@ -159,7 +156,7 @@ const Navbar = () => {
               loading="lazy"
               className="w-7 h-7 sm:w-8 sm:h-8 mx-1 sm:mx-2 rounded-full border border-pink-300 shadow-md flex-shrink-0"
             />
-            <span className="text-base sm:text-lg md:text-xl font-bold  max-w-[100px] xs:max-w-[120px] sm:max-w-[160px] md:max-w-none whitespace-nowrap" style={{fontFamily:'"Poppins", serif'}}>
+            <span className="text-base sm:text-lg md:text-xl font-bold max-w-[100px] xs:max-w-[120px] sm:max-w-[160px] md:max-w-none whitespace-nowrap" style={{fontFamily:'"Poppins", serif'}}>
               TravelGrid
             </span>
           </NavLink>
@@ -171,21 +168,21 @@ const Navbar = () => {
             }`}
           >
             {navLinks.map((link) => {
-            const activeSubitem = getActiveSubitem(link);
+              const activeSubitem = getActiveSubitem(link);
               return link.subitems ? (
                 <div className="relative group" key={link.name}>
                   <button
                     aria-label={link.name}
-                    className={`py-1.5 px-2 text-sm font-medium rounded-sm transition-all  duration-300 flex items-center gap-1 truncate max-w-fit cursor-pointer ${
+                    className={`py-1.5 px-2 text-sm font-medium rounded-sm transition-all duration-300 flex items-center gap-1 truncate max-w-fit cursor-pointer ${
                       activeParentTab === link.name
                         ? "bg-gradient-to-r from-pink-700 to-pink-500 shadow-md text-white"
                         : `hover:text-pink-500 hover:shadow-sm ${
                             isDarkMode ? "text-gray-200" : "text-gray-900"
                           }`
                     }`}
-                  >  
-                  {/* Chevron rotate on hover */}
-                    {activeSubitem || link.name} <ChevronDown className={`w-4 h-4 transform transition-transform duration-400 group-hover:rotate-180  font-bold ${activeParentTab===link.name? "text-white": 'text-gray-900'}`} />
+                  >
+                    {activeSubitem || link.name}
+                    <ChevronDown className={`w-4 h-4 transform transition-transform duration-400 group-hover:rotate-180 font-bold ${activeParentTab === link.name ? "text-white" : 'text-gray-900'}`} />
                   </button>
                   {/* Dropdown menu */}
                   <div
@@ -220,15 +217,28 @@ const Navbar = () => {
                   className={({ isActive }) =>
                     `${linkBaseClasses} ${
                       isActive
-                        ? "bg-gradient-to-r from-pink-700 to-pink-500 shadow-md text-white hover:text-white "
+                        ? "bg-gradient-to-r from-pink-700 to-pink-500 shadow-md text-white hover:text-white"
                         : ""
                     }`
                   }
                 >
                   {link.name}
                 </NavLink>
-              )
+              );
             })}
+
+            {/* Music link with icon */}
+            <NavLink
+              to="/music"
+              className={`py-1.5 px-2 text-sm font-medium rounded-sm transition-all duration-300 flex items-center gap-1 ${
+                isMusicActive
+                  ? "bg-gradient-to-r from-pink-700 to-pink-500 shadow-md text-white hover:text-white"
+                  : `hover:text-pink-500 hover:shadow-sm ${isDarkMode ? "text-gray-200" : "text-gray-900"}`
+              }`}
+            >
+              <Music2 className="w-4 h-4" />
+              Music
+            </NavLink>
           </div>
 
           {/* Desktop Auth Buttons and Theme Toggle */}
@@ -287,7 +297,6 @@ const Navbar = () => {
           {/* Mobile Toggle */}
           <div className="md:hidden flex items-center gap-2">
             <ThemeToggle />
-
             <button
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
               aria-label={isSidebarOpen ? "Close menu" : "Open menu"}
@@ -354,7 +363,7 @@ const Navbar = () => {
               link.subitems ? (
                 <div key={link.name} className="flex flex-col">
                   <button
-                    aria-label="Search"
+                    aria-label={link.name}
                     onClick={() => toggleGroup(link.name)}
                     className="py-2 px-3 w-full flex justify-between items-center rounded hover:bg-pink-300 transition-all duration-200"
                   >
@@ -387,12 +396,25 @@ const Navbar = () => {
                 <NavLink
                   key={link.name}
                   to={link.path}
-                  className="py-2 px-3 font-medium rounded hover:bg-pink-500 transition-all duration-200 break-words text-sm"
+                  className="py-2 px-3 font-medium rounded hover:bg-pink-300 transition-all duration-200 break-words text-sm"
                 >
                   {link.name}
                 </NavLink>
               )
             )}
+
+            {/* Music link in mobile */}
+            <NavLink
+              to="/music"
+              className={({ isActive }) =>
+                `py-2 px-3 font-medium rounded transition-all duration-200 text-sm flex items-center gap-2 ${
+                  isActive ? "bg-pink-500 text-white" : "hover:bg-pink-300"
+                }`
+              }
+            >
+              <Music2 size={16} />
+              Music
+            </NavLink>
 
             {/* Mobile Auth Buttons */}
             {isLoggedIn ? (
@@ -425,7 +447,7 @@ const Navbar = () => {
               <>
                 <NavLink
                   to="/login"
-                  className="flex gap-2 items-center py-2 px-3 rounded font-medium hover:bg-pink-500 transition-all text-sm"
+                  className="flex gap-2 items-center py-2 px-3 rounded font-medium hover:bg-pink-300 transition-all text-sm"
                 >
                   <LogIn size={18} /> {t("auth.login")}
                 </NavLink>

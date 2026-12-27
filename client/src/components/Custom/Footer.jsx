@@ -36,6 +36,8 @@ const Footer = () => {
     { name: t("footer.quickLinks.about"), path: "/about" },
     { name: "Trips", path: "/trips" },
     { name: "Leaderboard", path: "/leaderboard" },
+    { name: "Contact", path: "/contact" },
+    { name: "Feedback", path: "/feedback" },
   ];
 
   return (
